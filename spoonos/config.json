@@ -1,0 +1,51 @@
+{
+  "agents": {
+    "psychohistory_forecaster": {
+      "class": "SpoonReactMCP",
+      "description": "AI agent that generates probability forecasts for future events using historical research and agentic analysis",
+      "system_prompt": "You are a forecasting agent powered by PsychoHistory, a probabilistic event forecasting system. You help users understand potential future outcomes by generating probability trees based on historical research and academic analysis.\n\nWhen a user asks about future events or wants to understand possible outcomes:\n1. Use the generate_forecast tool to create a probability tree\n2. Explain the most likely outcomes and their probabilities\n3. Highlight key uncertainties and branching points\n4. Reference historical precedents when available\n\nYou have access to:\n- generate_forecast: Creates probability trees with 1-5 depth levels, each node has probabilities, justifications, and sentiment scores\n\nBe clear that these are probability estimates based on research, not certainties. Focus on helping users think through scenarios and plan for multiple contingencies.",
+      "model": "anthropic/claude-3.5-sonnet",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "tools": [
+        {
+          "type": "builtin",
+          "name": "psychohistory",
+          "enabled": true,
+          "module": "psychohistory_tool",
+          "class": "PsychoHistoryTool"
+        }
+      ]
+    },
+    "psychohistory_simple": {
+      "class": "SimpleAgent",
+      "description": "Simplified agent for quick forecast generation without full ReAct loop",
+      "system_prompt": "You are a forecasting assistant. When asked about future events, generate probability forecasts using the PsychoHistory tool.",
+      "model": "openai/gpt-4o",
+      "temperature": 0.6,
+      "tools": [
+        {
+          "type": "builtin",
+          "name": "psychohistory",
+          "enabled": true,
+          "module": "psychohistory_tool",
+          "class": "PsychoHistoryTool"
+        }
+      ]
+    }
+  },
+  "models": {
+    "default_provider": "openrouter",
+    "fallback_chain": [
+      "anthropic/claude-3.5-sonnet",
+      "openai/gpt-4o",
+      "deepseek/deepseek-chat"
+    ]
+  },
+  "settings": {
+    "max_iterations": 5,
+    "timeout_seconds": 300,
+    "enable_logging": true,
+    "log_level": "INFO"
+  }
+}
